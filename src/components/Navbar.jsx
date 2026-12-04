@@ -18,6 +18,22 @@ export default function Navbar() {
 
   const { scrollYProgress } = useScroll();
 
+  // Smooth scroll handler for navigation links
+  const handleNavClick = (e, href) => {
+    e.preventDefault();
+    const targetId = href.replace('#', '');
+    const element = document.getElementById(targetId);
+
+    if (isMobileMenuOpen) {
+      setIsMobileMenuOpen(false);
+      document.body.style.overflow = '';
+    }
+
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   // Lock body scroll when mobile menu is open
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -78,7 +94,11 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
           {/* Logo */}
-          <a href="#home" className="text-xl font-bold tracking-tighter relative z-50">
+          <a
+            href="#home"
+            onClick={(e) => handleNavClick(e, '#home')}
+            className="text-xl font-bold tracking-tighter relative z-50"
+          >
             Shravan<span className="text-accent-blue"> </span>Kumar<span className="text-accent-blue"> </span>U
           </a>
 
@@ -89,6 +109,7 @@ export default function Navbar() {
                 <li key={link.name}>
                   <a
                     href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
                     className={`text-sm font-medium transition-colors hover:text-white relative ${activeSection === link.name.toLowerCase() ? 'text-white' : 'text-text-secondary'
                       }`}
                   >
@@ -179,7 +200,7 @@ export default function Navbar() {
                   <motion.li key={link.name} variants={linkVariants}>
                     <a
                       href={link.href}
-                      onClick={() => setIsMobileMenuOpen(false)}
+                      onClick={(e) => handleNavClick(e, link.href)}
                       className={`text-3xl font-bold tracking-tight transition-all duration-300 block text-center ${
                         activeSection === link.name.toLowerCase()
                           ? 'text-white'
